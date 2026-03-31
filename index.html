@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Géographie France</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Quiz Géographie de la France</h1>
+    <div id="controls">
+      <div id="mode-selector">
+        <button class="mode-btn active" data-mode="find-on-map">Trouver sur la carte</button>
+        <button class="mode-btn" data-mode="name-this">Nommer ce département</button>
+        <button class="mode-btn" data-mode="number-quiz">Quel numéro ?</button>
+        <button class="mode-btn" data-mode="prefecture-quiz">Quelle préfecture ?</button>
+      </div>
+      <div id="scope-selector">
+        <label>Portée :
+          <select id="scope-select">
+            <option value="all">Tous les départements</option>
+            <option value="region">Par région…</option>
+          </select>
+        </label>
+        <select id="region-select" hidden></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-layout">
+    <div id="map-container">
+      <div id="map"></div>
+      <div id="map-error" hidden>
+        Impossible de charger la carte. Vérifiez votre connexion internet.
+      </div>
+    </div>
+
+    <aside id="quiz-panel">
+      <div id="score-bar">
+        <span id="score-display">0 / 0</span>
+        <span id="streak-display"></span>
+      </div>
+
+      <div id="progress-bar-wrap">
+        <div id="progress-bar"></div>
+      </div>
+
+      <div id="question-card">
+        <p id="question-label"></p>
+        <p id="question-text">Chargement de la carte…</p>
+
+        <div id="answer-area">
+          <div id="click-prompt" hidden>
+            <p>Cliquez sur le département sur la carte.</p>
+          </div>
+          <div id="type-area" hidden>
+            <input type="text" id="answer-input" lang="fr" spellcheck="false"
+                   autocomplete="off" placeholder="Votre réponse…">
+            <button id="submit-btn">Valider</button>
+          </div>
+        </div>
+
+        <div id="feedback-area" hidden>
+          <p id="feedback-text"></p>
+          <p id="correct-answer"></p>
+          <button id="next-btn">Question suivante →</button>
+        </div>
+      </div>
+
+      <div id="hint-area">
+        <span id="hint-region"></span>
+      </div>
+
+      <div id="round-complete" hidden>
+        <h2>Tour terminé !</h2>
+        <p id="final-score"></p>
+        <p id="best-streak"></p>
+        <div id="missed-list"></div>
+        <button id="replay-btn">Rejouer</button>
+        <button id="restart-btn">Changer de mode</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
